@@ -1,12 +1,14 @@
 # Your Story, Mine — Roadmap de producto
 
-**Estado:** v0.1.0, piloto editorial. Este documento recoge el modelo acordado y el trabajo pendiente; no acredita cumplimiento jurídico ni aprobación de terceros.
+**Estado:** v0.1.0, piloto editorial. Modelo de participación actualizado el 21/12/2026; ver [especificación de publicación, colaboración y promoción](MODELO-DE-PARTICIPACION.md). Este documento recoge el modelo acordado y el trabajo pendiente; no acredita cumplimiento jurídico ni aprobación de terceros.
 
 ## 1. Propósito y modelo
 
 - Historias reales, ficción o combinación de ambas, convertidas en cortos, películas o series. El creador decide qué revelar, adaptar o mantener privado.
 - Your Story, Mine es el escaparate editorial para descubrir obras, autores, géneros y formatos; la comunidad participa sin transferir la titularidad de su obra.
 - EGOPRODUCER es el producto de producción audiovisual de EGOTECH y constituye la vía de monetización del proyecto (planes o consumo de producción, por definir). El catálogo no cobra al espectador en el modelo inicial ni retiene ingresos de YouTube de los creadores. El uso del canal del autor no garantiza que YouTube lo admita en su programa de monetización.
+- El catálogo es exclusivo para obras finalizadas mediante EGOPRODUCER con origen verificable, consentimiento por obra, colaboración de YouTube aceptada con [@yourstorymine_ok](https://www.youtube.com/@yourstorymine_ok) y aprobación del equipo de Your Story, Mine. La publicación independiente sigue disponible sin esos requisitos editoriales.
+- Your Story, Mine puede financiar campañas selectivas de Instagram dirigidas al enlace original del vídeo colaborativo. No descuenta publicidad de los ingresos del creador ni garantiza campañas, visualizaciones o ingresos. El beneficio propio es el crecimiento de comunidad y la demanda de producción de EGOPRODUCER.
 - «Open source de las historias» expresa acceso y participación creativa, no una licencia abierta obligatoria: cada autor conserva sus derechos y decide si concede una licencia específica adicional.
 - Arranque con Franco como único creador y curador. Obras piloto: *Dar, sin esperar* y *La relación más tóxica de mi vida*. No publicar los relatos privados ni revelar giros argumentales sin autorización.
 
@@ -17,9 +19,9 @@
 | 0 — Base (v0.1) | Marca, inicio, catálogo móvil/escritorio, búsqueda, filtros, fichas, prototipo de borrador, documentación | Build reproducible; proyectos claramente en desarrollo; ningún vídeo falso |
 | 1 — Piloto personal | Crear y finalizar primera obra en EGOPRODUCER; portada, sinopsis, clasificación, idiomas; perfil de Franco; catálogo con enlace/embed real; desplegar dominio HTTPS | Una obra propia reproducible desde el canal autorizado, sin datos privados |
 | 2 — Infraestructura | NestJS, Prisma, PostgreSQL, autenticación, permisos, perfiles de creador, panel privado y borradores persistentes; almacenamiento temporal privado; auditoría y backups | Pruebas de permisos, datos persistentes, restauración probada y entornos separados |
-| 3 — Producción conectada | Contrato de trabajos con EGOPRODUCER, render asíncrono, estados y coste estimado, entrega, reintentos; OAuth YouTube para el canal de Franco; carga y confirmación de estado | Ciclo extremo a extremo con cuenta propia, autorización revocable, sin descargar/subir manualmente |
-| 4 — Curación y cumplimiento | Cola TEAM, revisión asistida, derechos y consentimiento por obra, política editorial, denuncias, retirada y apelación; consulta jurídica ES/AR; guías y registro de decisiones | Validación de obligaciones y operación de moderación probada antes de abrir a terceros |
-| 5 — Beta cerrada | Creadores invitados, onboarding con educación de derechos, canal propio conectado, perfiles, catálogo por género/país/idioma/formato, métricas básicas, episodios y temporadas | Varios autores prueban sin tener que gestionar manualmente archivos ni enlaces; retirada fiable |
+| 3 — Producción conectada | Contrato de trabajos con EGOPRODUCER, render asíncrono, estados y coste estimado, entrega, reintentos; OAuth YouTube para el canal de Franco; carga y confirmación de estado, trazabilidad artefacto→videoId, elección independiente/colaborativa | Ciclo extremo a extremo con cuenta propia, autorización revocable, sin descargar/subir manualmente; origen EGOPRODUCER comprobable |
+| 4 — Curación y cumplimiento | Cola del equipo de Your Story, Mine, revisión asistida, derechos y consentimiento por obra, colaboración YouTube verificada, política editorial, campañas selectivas, denuncias, retirada y apelación; consulta jurídica ES/AR | Validación jurídica y pruebas de publicación condicionada; comprobar colaboración y enlace publicitario antes de abrir a terceros |
+| 5 — Beta cerrada | Creadores invitados, onboarding con educación de derechos, canal propio conectado, perfiles, catálogo por género/país/idioma/formato, métricas básicas, episodios y temporadas | Varios autores prueban ambas modalidades sin gestionar manualmente archivos ni enlaces; invitación de colaboración manual mientras no haya API documentada; retirada fiable |
 | 6 — Apertura gradual | Registro público si procede, TEAM ampliado, moderación escalable, descubrimiento y colecciones, accesibilidad, internacionalización y controles de abuso | Cumplimiento aplicable, capacidad operativa, seguridad y financiación verificados |
 
 No se fija fecha artificial para cada fase: pasar de etapa cuando los criterios estén satisfechos. Prioridad actual: terminar y publicar una obra personal, no construir todas las integraciones a la vez.
@@ -28,11 +30,11 @@ No se fija fecha artificial para cada fase: pasar de etapa cuando los criterios 
 
 1. El autor redacta o importa una historia en EGOPRODUCER, decide formato y genera materiales; puede hacer cambios antes del render final.
 2. Revisa el resultado y completa información editorial y declaración de derechos (personas, música, voces, imágenes, materiales de terceros, IA y menores cuando corresponda). La interfaz explica conceptos en lenguaje sencillo y pide confirmación específica por obra.
-3. Conecta su propio canal YouTube mediante OAuth y autoriza una carga concreta (título, descripción, visibilidad, opciones que permita la API). EGOPRODUCER envía el archivo automáticamente vía API; nunca solicita la contraseña del canal.
-4. El sistema guarda el identificador de vídeo, comprueba procesamiento, titularidad del canal, visibilidad e inserción. Si el usuario lo prefiere privado, no aparece en el catálogo. Las publicaciones y cambios de privacidad siguen bajo control del creador.
-5. Solicita inclusión en Your Story, Mine; el TEAM revisa la ficha y la obra, con ayuda de IA. La aprobación es para **el catálogo**, no una autorización legal para publicar ni un control sobre su canal. Si se rechaza, comunica motivos y ofrece corrección/apelación.
-6. Una vez aprobada y técnicamente disponible, el sitio incrusta el reproductor oficial de YouTube. Se puede acceder al canal y al vídeo original; no se descarga, reempaqueta ni retransmite el vídeo. Se verifica periódicamente disponibilidad; si se vuelve privado, se borra o bloquea, se oculta la reproducción.
-7. Los ingresos que genere YouTube se atribuyen al canal correspondiente conforme a sus reglas. Your Story, Mine no toma una participación de esas ganancias en este modelo inicial.
+3. Conecta su propio canal YouTube mediante OAuth y elige de manera explícita entre publicación independiente y colaborativa. Ambas opciones conservan su autoría e ingresos atribuidos por YouTube; la independiente no se incorpora al catálogo. Ninguna viene preseleccionada. Autoriza la carga concreta, y EGOPRODUCER envía el archivo automáticamente vía API.
+4. El sistema guarda el identificador de vídeo, comprueba procesamiento, canal, visibilidad e inserción. Vincula el videoId con el artefacto final verificado de EGOPRODUCER. El autor mantiene el control de publicación y privacidad.
+5. En modalidad colaborativa, el autor presta consentimiento específico para catálogo, colaboración y promoción; el equipo de Your Story, Mine revisa el contenido y gestiona la aceptación de la invitación de colaboración de YouTube con @yourstorymine_ok tras aprobar la obra. La colaboración se gestionará inicialmente en Studio (no hay API pública documentada para automatizar invitaciones). La aprobación solo afecta al catálogo; si se rechaza, el autor puede conservar su vídeo y corregir o apelar.
+6. Solo con origen EGOPRODUCER verificado, vídeo público e insertable, consentimiento vigente, colaboración aceptada y aprobación editorial, se publica la ficha con el reproductor oficial y el enlace original, sin duplicar ni realojar el vídeo. Comprobar periódicamente disponibilidad y condiciones de permanencia; ante retirada, ocultar ficha y detener publicidad bajo nuestro control.
+7. Si el equipo selecciona la obra para una campaña, Your Story, Mine financia publicidad de Instagram con enlace directo al vídeo original colaborativo. Los ingresos atribuidos por YouTube y las visualizaciones corresponden al canal original, no se reparten automáticamente ni se descuentan gastos de la campaña. El canal y la obra deben ser elegibles; no garantizar monetización, alcance ni horas válidas. Las campañas se eligen según presupuesto.
 
 ### Editorial
 
@@ -42,18 +44,21 @@ Formatos: cortometraje, película, serie (temporadas y episodios), otros formato
 
 - Web: React + TypeScript + Vite + CSS propio; i18n futura, accesibilidad, SEO, fichas y URLs indexables; no indexar borradores.
 - API: NestJS, Prisma, PostgreSQL. Jobs con BullMQ/Redis cuando sean necesarios. Entornos dev/staging/prod, contenedores Docker, Nginx y TLS.
-- EGOPRODUCER: integración mediante API/contrato versionado de jobs; el sistema de producción y sus workers no quedan expuestos a Internet desde la web pública. Devolver IDs y estados; almacenamiento privado de artefactos, retención limitada; evitar duplicar el motor de producción.
+- EGOPRODUCER: integración mediante API/contrato versionado de jobs; el sistema de producción y sus workers no quedan expuestos a Internet desde la web pública. Devolver IDs de proyecto, job y artefacto final, estado y evidencia de origen verificable; vincular carga y videoId sin aceptar enlaces externos arbitrarios; almacenamiento privado de artefactos, retención limitada; evitar duplicar el motor de producción.
 - YouTube Data API v3: OAuth 2.0, scopes mínimos por operación (p. ej. `youtube.upload` para carga), token cifrado servidor, revocación, cuota y cumplimiento de verificación/auditoría si aplica; carga reanudable, idempotencia, callbacks o polling. Nunca almacenar tokens en frontend. El embed oficial mantiene identidad y controles de YouTube. Consentimiento de cookies/privacidad donde sea exigible; evitar cargar el embed antes de consentimiento si corresponde.
 - Solo guardar metadatos de catálogo y referencia al vídeo; cualquier archivo intermedio de producción se mantiene privado y temporal según política de retención. No realizar scraping ni eludir restricciones de YouTube, publicidad o reproducción.
 - CI: lint, typecheck, pruebas unitarias, integración, E2E, análisis de dependencias y deploy condicionado. Secrets en servidor, logs sin tokens/PII, backups probados, límites y rate limiting.
 
 ### Modelo inicial propuesto (no implementado)
 
-`User`, `CreatorProfile`, `Project`, `Series`, `Episode`, `ProductionJob`, `YouTubeConnection`, `VideoReference`, `RightsDeclaration`, `CatalogSubmission`, `ReviewDecision`, `Report`, `Appeal`, `AuditEvent`.
+`User`, `CreatorProfile`, `Project`, `Series`, `Episode`, `ProductionJob`, `ProductionArtifact`, `PublicationIntent`, `YouTubeConnection`, `VideoReference`, `RightsDeclaration`, `PromotionConsent`, `Collaboration`, `CatalogSubmission`, `ReviewDecision`, `PromotionCampaign`, `Report`, `Appeal`, `AuditEvent`.
 
 Estados separados para evitar confusión:
 - Producción: DRAFT → QUEUED → RENDERING → READY / FAILED.
 - Vídeo: NOT_CONNECTED → UPLOADING → PROCESSING → AVAILABLE / UNAVAILABLE / FAILED.
+- Modalidad: INDEPENDENT / COLLABORATIVE (elección explícita del autor).
+- Colaboración: PENDING / ACCEPTED / REJECTED / WITHDRAWN; evidencia registrada por miembro autorizado del equipo.
+- Campaña: PROPOSED / APPROVED / ACTIVE / PAUSED / ENDED; presupuesto y autorización separados.
 - Editorial: DRAFT → SUBMITTED → UNDER_REVIEW → APPROVED / CHANGES_REQUESTED / REJECTED → PUBLISHED / HIDDEN / WITHDRAWN.
 
 Roles: visitante, creador, revisor TEAM, administrador. Solo el creador autoriza sus cargas; revisores limitados a asignaciones; administradores gestionan permisos y retiradas. Separación de estados, auditoría de acciones y control de concurrencia.
@@ -62,7 +67,7 @@ Roles: visitante, creador, revisor TEAM, administrador. Solo el creador autoriza
 
 - Revisión previa humana obligatoria para el catálogo. IA para señalar posibles infracciones, contenido violento/explícito, explotación, odio, engaños, spam, uso no consentido de identidades o materiales, errores de clasificación y metadatos; no sustituye al criterio del TEAM ni puede garantizar originalidad.
 - Política editorial pública, normas de comunidad, conflictos de interés, trazabilidad de decisiones y procedimiento de escalado. Revisores voluntarios solo tras validar encuadre legal y responsabilidades; no asumir que la ausencia de sueldo elimina obligaciones.
-- Términos aceptados y versionados, consentimiento explícito por obra para exhibir referencia, sinopsis y portada, declaración de derechos, licencia no exclusiva y limitada a lo necesario; retirada disponible. No apropiarse de historias ni pedir licencias desproporcionadas.
+- Términos aceptados y versionados, consentimiento explícito por obra para colaboración, exhibir referencia, sinopsis y portada, y promoción (incluidos extractos y publicidad autorizados), declaración de derechos, licencia no exclusiva y limitada a lo necesario; retirada disponible. No apropiarse de historias ni pedir licencias desproporcionadas.
 - Derechos de música, voces, imagen, guiones, intérpretes, material generado por IA y licencias de recursos. Informar al autor con ejemplos y checklist, no solo una casilla de aceptación. Verificar identidad/edad cuando sea legalmente necesario. No confundir aceptación de términos, el filtro TEAM ni la aprobación de YouTube con prueba de titularidad.
 - Denuncias de terceros y retirada rápida, apelación, contacto accesible, medidas frente a abusos, conservación proporcional de evidencias, transparencia. Protocolo separado para situaciones urgentes y protección de menores.
 - Política de privacidad, minimización, eliminación/exportación de datos, base jurídica, cookies y encargados/subencargados; transferencias internacionales cuando correspondan. Evaluar RGPD/LSSI/DSA para España/UE y normativa argentina de datos y servicios aplicable.
@@ -73,7 +78,7 @@ El planteamiento reduce almacenamiento y distribución propia, pero **los embeds
 
 - España: Ley 13/2022, General de Comunicación Audiovisual; consultar autoridad competente/CNMC por posible catálogo editorial o prestación audiovisual y registro si procede. Confirmar asimismo los requisitos de servicios intermediarios, consumo y propiedad intelectual.
 - Argentina: consultar ENACOM/autoridad competente y asesoría local sobre encuadre de un catálogo con reproductores externos, titularidad y obligaciones. Revisar Ley 26.522 y normativa vigente/aplicable, sin presumir que toda web de enlaces es un servicio regulado.
-- Pregunta de consulta: «Proyecto web que selecciona e incrusta obras alojadas en YouTube en canales de sus autores; los autores conservan titularidad, control y monetización; sin alojamiento ni streaming propio; aprobación humana para inclusión en catálogo; integración de autorización y carga en el software de producción. ¿Requiere inscripción, licencia, obligaciones específicas o procedimiento de notificación en nuestra jurisdicción?»
+- Pregunta de consulta: «Proyecto web que selecciona e incrusta obras alojadas en YouTube en canales de sus autores; los autores conservan titularidad, control y monetización; sin alojamiento ni streaming propio; aprobación humana y colaboración de YouTube aceptada para inclusión en catálogo; admisión exclusiva de producciones verificadas de EGOPRODUCER, integración de autorización y carga en el software de producción, promoción selectiva pagada por el catálogo con enlace al vídeo original, consentimiento promocional por obra y sin participación en ingresos del autor. ¿Requiere inscripción, licencia, obligaciones específicas o procedimiento de notificación en nuestra jurisdicción?»
 - Consultar antes de captar terceros o hacer apertura internacional. Registrar respuesta y requisitos, ajustar diseño y términos; la documentación no sustituye asesoramiento profesional.
 
 Fuentes oficiales para revalidar antes de producción:
@@ -86,4 +91,7 @@ Fuentes oficiales para revalidar antes de producción:
 
 ## 7. Indicadores y próximas decisiones
 
-Medir obras terminadas/publicadas, tasa de finalización, tiempo de revisión, rechazos/correcciones, disponibilidad de embeds, denuncias/resolución, coste efectivo de producción y satisfacción del creador. No manipular visualizaciones ni prometer monetización. Definir después del piloto planes EGOPRODUCER, tamaño y composición del TEAM, países habilitados, lenguas y licencias opcionales. Mantener el repositorio público libre de material autobiográfico privado, tokens, datos de personas y documentos confidenciales.
+Medir obras terminadas/publicadas, tasa de finalización, tiempo de revisión, rechazos/correcciones, disponibilidad de embeds, denuncias/resolución, coste efectivo de producción, inversión y clics salientes de campañas seleccionadas, conversiones a EGOPRODUCER y satisfacción del creador. No manipular visualizaciones ni prometer monetización. Definir después del piloto planes EGOPRODUCER, tamaño y composición del TEAM, países habilitados, lenguas y licencias opcionales. Mantener el repositorio público libre de material autobiográfico privado, tokens, datos de personas y documentos confidenciales.
+
+
+Especificación funcional y criterios de aceptación: [Modelo de participación y distribución](MODELO-DE-PARTICIPACION.md).
