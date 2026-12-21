@@ -8,6 +8,9 @@ type Production = {
   description: string; image: string; author: string; status: 'En desarrollo' | 'Publicado'
   youtubeId?: string
   youtubeMetrics?: { likeCount?: string; viewCount?: string; updatedAt: string }
+  publishedAt?: string
+  recommended?: boolean
+  weeklyPick?: { from: string; until: string }
 }
 const img = (name: string) => import.meta.env.BASE_URL + 'images/' + name
 const productions: Production[] = [
@@ -31,33 +34,63 @@ function readDraft(): Draft {
 }
 const formatCount = (value?: string) =>
   value !== undefined && /^\d+$/.test(value) ? new Intl.NumberFormat('es').format(BigInt(value)) : '—'
-function AudienceTable({ items }: { items: Production[] }) {
-  const rows = items.filter(p => p.status === 'Publicado' && p.youtubeId)
-  // Only original public counters; no composite score or invented values.
-  const likes = (p: Production) => {
-    const value = p.youtubeMetrics?.likeCount
-    return value !== undefined && /^\d+$/.test(value) ? BigInt(value) : null
+const formatLabel = (f: (typeof formats)[number]) =>
+  f === 'Cortometraje' ? 'Cortos' : f === 'Película' ? 'Películas' : f === 'Serie' ? 'Series' : f === 'Documental' ? 'Documentales' : f
+const published = (p: Production) => p.status === 'Publicado' && Boolean(p.youtubeId)
+const likes = (p: Production) => {
+  const value = p.youtubeMetrics?.likeCount
+  return value !== undefined && /^\d+$/.test(value) ? BigInt(value) : null
+}
+const compareLikes = (a: Production,b: Production) => {
+  const x = likes(a), y = likes(b)
+  if (x === null && y !== null) return 1
+  if (x !== null && y === null) return -1
+  if (x !== null && y !== null && x !== y) return x > y ? -1 : 1
+  return a.title.localeCompare(b.title,'es')
+}
+function ProductionCard({ production: p, onSelect }: { production: Production; onSelect: (p: Production) => void }) {
+  return <button className="card" onClick={()=>onSelect(p)}><div className="card-img"><img src={p.image} alt="" loading="lazy"/><span className="tag">{p.status}</span><span className="arrow" aria-hidden="true">↗</span></div><div className="card-info"><p>{p.format} · {p.genre}</p><h3>{p.title}</h3><span>{p.author}</span></div></button>
+}
+function Discovery({items,onSelect}: {items: Production[]; onSelect: (p: Production) => void}) {
+  const releases = items.filter(published)
+  const now = Date.now()
+  const newest = releases.filter(p => p.publishedAt && Date.parse(p.publishedAt) <= now && Date.parse(p.publishedAt) >= now-30*86400000).sort((a,b)=>Date.parse(b.publishedAt!)-Date.parse(a.publishedAt!))
+  const sections: { title: string; items: Production[]; id: string }[] = [
+    {title:'Nuevos estrenos',id:'estrenos',items:newest.slice(0,10)},
+    {title:'Selección de la semana',id:'semana',items:releases.filter(p=>p.weeklyPick && Date.parse(p.weeklyPick.from)<=now && now<Date.parse(p.weeklyPick.until)).slice(0,10)},
+    {title:'Recomendaciones del equipo',id:'recomendadas',items:releases.filter(p=>p.recommended).slice(0,10)},
+  ]
+  // The pilot has only one creator. Do not rank multiple creators without validation.
+  if(new Set(releases.map(p=>p.author)).size<=1) {
+    for (const f of formats.slice(1)) {
+      const ranked = releases.filter(p=>p.format===f && likes(p)!==null).sort(compareLikes)
+      if(ranked.length>=2) sections.push({title:`${ranked.length>=10?'Top 10': 'Más queridos'} · ${formatLabel(f)}`,id:`top-${f.toLowerCase()}`,items:ranked.slice(0,10)})
+    }
   }
-  rows.sort((a,b) => {
-    const x = likes(a), y = likes(b)
-    if (x === null && y !== null) return 1
-    if (x !== null && y === null) return -1
-    if (x !== null && y !== null && x !== y) return x > y ? -1 : 1
-    return a.title.localeCompare(b.title,'es')
-  })
+  const visible = sections.filter(s=>s.items.length)
+  if(!visible.length) return null
+  return <div className="section discovery">{visible.map(s=><section key={s.id} aria-labelledby={s.id} className="discovery-row"><h2 id={s.id}>{s.title}<span>.</span></h2><div className="discovery-cards">{s.items.map(p=><ProductionCard key={p.id} production={p} onSelect={onSelect}/>)}</div></section>)}</div>
+}
+function AudienceTable({ items }: { items: Production[] }) {
+  const [scope,setScope] = useState<(typeof formats)[number]>('Todos')
+  const available = items.filter(published)
+  const allowRanking = new Set(available.map(p=>p.author)).size<=1
+  const rows = available.filter(p=>scope==='Todos'||p.format===scope)
+    .sort(allowRanking?compareLikes:(a,b)=>a.title.localeCompare(b.title,'es'))
   return <section id="clasificacion" className="section audience" aria-labelledby="audience-title">
-    <div className="section-heading"><div><h2 id="audience-title">Las más queridas<span>.</span></h2></div><p>Ordenadas por Me gusta en YouTube.<br/>Solo producciones estrenadas.</p></div>
+    <div className="section-heading"><div><h2 id="audience-title">Las más queridas<span>.</span></h2></div><p>{allowRanking?'Ordenadas por Me gusta en YouTube.':'Contadores individuales de YouTube.'}<br/>Solo producciones estrenadas.</p></div>
+    <div className="tabs ranking-tabs" aria-label="Clasificación por formato">{formats.map(f=><button type="button" key={f} className={scope===f?'active':''} aria-pressed={scope===f} onClick={()=>setScope(f)}>{f==='Todos'?'General':formatLabel(f)}</button>)}</div>
     <div className="audience-scroll" tabIndex={0} role="region" aria-label="Tabla de producciones">
       <table className="audience-table">
         <caption className="sr-only">Producciones por Me gusta de YouTube</caption>
-        <thead><tr><th scope="col">Pos.</th><th scope="col">Producción</th><th scope="col">Formato / género</th><th scope="col" aria-sort="descending">Me gusta</th><th scope="col">Reproducciones</th><th scope="col">Plataforma</th></tr></thead>
+        <thead><tr><th scope="col">Pos.</th><th scope="col">Producción</th><th scope="col">Formato / género</th><th scope="col" aria-sort={allowRanking?'descending':undefined}>Me gusta</th><th scope="col">Reproducciones</th><th scope="col">Plataforma</th></tr></thead>
         <tbody>
           {rows.map(p => <tr key={p.id}>
-            <td>{likes(p) === null ? '—' : rows.findIndex(q => likes(q) === likes(p)) + 1}</td>
+            <td>{!allowRanking || likes(p) === null ? '—' : rows.findIndex(q => likes(q) === likes(p)) + 1}</td>
             <th scope="row"><a href={'https://www.youtube.com/watch?v='+encodeURIComponent(p.youtubeId!)} target="_blank" rel="noreferrer">{p.title} ↗</a><span>{p.author}</span></th>
             <td>{p.format} · {p.genre}</td><td>{formatCount(p.youtubeMetrics?.likeCount)}</td><td>{formatCount(p.youtubeMetrics?.viewCount)}</td><td>YouTube{p.youtubeMetrics?.updatedAt && <span className="metric-date">Consulta: {p.youtubeMetrics.updatedAt}</span>}</td>
           </tr>)}
-          {!rows.length && <tr><td className="audience-empty" colSpan={6}>Todavía no hay estrenos publicados. Las métricas aparecerán cuando esté disponible la integración con YouTube.</td></tr>}
+          {!rows.length && <tr><td className="audience-empty" colSpan={6}>{scope==='Todos'?'Todavía no hay estrenos publicados.':'Todavía no hay estrenos de este formato.'} Las métricas aparecerán cuando esté disponible la integración con YouTube.</td></tr>}
         </tbody>
       </table>
     </div>
@@ -106,14 +139,15 @@ function App() {
           <div className="hero-credit">Imagen conceptual · Markus Laanisto / Unsplash</div>
         </div>
       </section>
+      <Discovery items={productions} onSelect={setSelected} />
       <section id="historias" className="section catalog">
-        <div className="section-heading"><div><p className="kicker">Historias originales</p><h2>En desarrollo<span>.</span></h2></div><p>Primeras producciones de la comunidad.<br/>Los estrenos se anunciarán aquí.</p></div>
+        <div className="section-heading"><div><p className="kicker">Historias originales</p><h2>{productions.some(published)?'Catálogo':'En desarrollo'}<span>.</span></h2></div><p>Producciones de la comunidad.</p></div>
         <div className="filters">
           <div className="tabs" aria-label="Filtrar por formato">{formats.map(f=><button key={f} type="button" className={format===f?'active':''} aria-pressed={format===f} onClick={()=>setFormat(f)}>{f==='Todos'?'Todos':f==='Cortometraje'?'Cortos':f==='Película'?'Películas':f==='Documental'?'Documentales':f}</button>)}</div>
           <div className="search"><label className="sr-only" htmlFor="genre">Género</label><select id="genre" value={genre} onChange={e=>setGenre(e.target.value)}><option value="Todos">Todos los géneros</option>{genres.map(g=><option key={g}>{g}</option>)}</select><label className="sr-only" htmlFor="search">Buscar historias</label><input id="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar historias…" type="search"/></div>
         </div>
         <div className="cards" aria-live="polite">
-          {filtered.map(p=><button className="card" key={p.id} onClick={()=>setSelected(p)}><div className="card-img"><img src={p.image} alt="" loading="lazy"/><span className="tag">{p.status}</span><span className="arrow" aria-hidden="true">↗</span></div><div className="card-info"><p>{p.format} · {p.genre}</p><h3>{p.title}</h3><span>{p.author}</span></div></button>)}
+          {filtered.map(p=><ProductionCard key={p.id} production={p} onSelect={setSelected}/>)}
           {!filtered.length && <div className="empty"><p>No hay historias con estos filtros todavía.</p><button className="text-link" onClick={()=>{setFormat('Todos');setGenre('Todos');setQuery('')}}>Ver todas las historias</button></div>}
         </div>
       </section>
