@@ -3,6 +3,12 @@
 @media(max-width:600px){.header{height:auto}.nav-inner{min-height:68px;flex-wrap:wrap;gap:12px;padding:15px 0}.brand{font-size:23px}.nav-cta{font-size:12px;padding:8px 10px;min-height:36px}.nav-inner nav{order:3;flex:0 0 100%;justify-content:center;gap:30px;font-size:13px}.nav-inner,.section,.footer-inner,.hero-inner{width:calc(100% - 32px)}.hero,.hero-inner{min-height:580px}.hero-image{width:100%;height:100%;object-position:62% 40%}.hero-shade{background:linear-gradient(0deg,#101210 1%,#101210ed 30%,#10121055 72%,#10121010),linear-gradient(90deg,#10121055,transparent)}.hero-inner{align-items:flex-end}.hero-copy{padding:50px 0 65px}.hero h1{font-size:70px;letter-spacing:-2.8px}.hero-description{font-size:15px}.hero-credit{bottom:14px;left:0;right:auto}.hero .text-link{display:block;margin:18px 0 0}.section{padding:42px 0}.section-heading{display:block;margin-bottom:24px}.section-heading>p{margin-top:12px}.search{width:100%}.search input{width:auto;flex:1;min-width:120px}.search select{max-width:50%}.cards{gap:14px}.card-img{height:140px}.card-info h3{font-size:21px}.card-info p{font-size:11px}.tag{top:8px;left:8px;font-size:10px;padding:4px 6px}.arrow{width:27px;height:27px;bottom:8px;right:8px}.community-inner,.create{grid-template-columns:1fr;gap:22px}.draft{padding:16px}.footer-inner{flex-direction:column;align-items:flex-start}.detail>img{height:200px}.detail-text h2{font-size:37px}.detail-text{padding:20px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 .audience{border-top:1px solid var(--border)}
+.ranking-tabs{margin-bottom:18px}
+.discovery{display:grid;gap:38px;padding-bottom:24px}
+.discovery-row h2{font-size:clamp(28px,3vw,42px);margin-bottom:20px;letter-spacing:-.7px}
+.discovery-cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,calc((100% - 66px)/4));gap:22px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px}
+.discovery-cards .card{scroll-snap-align:start}
+@media(max-width:600px){.discovery-cards{grid-auto-columns: minmax(160px,62%);gap:14px}.discovery{gap:26px}}
 .audience-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:4px;background:#151815}
 .audience-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .audience-table{width:100%;border-collapse:collapse;min-width:640px;text-align:left;font-size:13px;font-variant-numeric:tabular-nums}
