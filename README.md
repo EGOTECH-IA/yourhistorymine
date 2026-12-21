@@ -2,6 +2,17 @@
 
 Un lugar para descubrir historias, cortometrajes, películas y series de creadores independientes. Las obras pertenecen a sus autores; EGOPRODUCER facilita su producción y YouTube distribuye los vídeos desde el canal de cada creador.
 
+## Concepto de producto
+
+**El negocio está en la producción, no en los ingresos de los creadores.** EGOPRODUCER produce; YouTube distribuye desde el canal original; Your Story, Mine selecciona y difunde.
+
+- Publicación independiente: el autor publica en su canal sin entrar en el catálogo.
+- Publicación colaborativa: el autor publica en su canal y acepta colaborar con [@yourstorymine_ok](https://www.youtube.com/@yourstorymine_ok). Solo entran en el catálogo trabajos de EGOPRODUCER con origen verificable, consentimiento por obra, colaboración confirmada y aprobación del equipo de Your Story, Mine.
+- Your Story, Mine puede financiar campañas selectivas en Instagram con enlace directo al vídeo original. No cobra comisión sobre ingresos del autor ni descuenta gastos publicitarios de ellos. YouTube determina elegibilidad, visualizaciones e ingresos; ninguna campaña o ganancia está garantizada.
+- Ambas opciones tendrán igual visibilidad; el creador elige libremente, sin preselección. La colaboración y las integraciones reales están pendientes.
+
+Ver [modelo de participación y distribución](docs/MODELO-DE-PARTICIPACION.md).
+
 ## Versión 0.1.0 — MVP editorial
 
 - Catálogo responsive, búsqueda y filtros de formato y género.
@@ -24,6 +35,7 @@ El build genera `dist/` para servir estáticos con Nginx (fallback SPA a `index.
 ## Documentación
 
 - [Roadmap de producto, arquitectura, operación y lanzamiento](docs/ROADMAP.md)
+- [Modelo de participación, colaboración y promoción](docs/MODELO-DE-PARTICIPACION.md)
 - [Créditos y licencias de recursos visuales](docs/ASSETS.md)
 
-Marca: **Your Story, Mine** · dominio objetivo: `yourstorymine.com` · repositorio: `yourhistorymine`.
+Marca: **Your Story, Mine** · dominio objetivo: `yourstorymine.com` · repositorio: `yourhistorymine` · canal YouTube: `@yourstorymine_ok`.
