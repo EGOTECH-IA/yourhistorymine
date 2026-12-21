@@ -17,7 +17,8 @@ Ver [modelo de participación y distribución](docs/MODELO-DE-PARTICIPACION.md).
 ## Versión 0.1.0 — MVP editorial
 
 - Catálogo responsive, búsqueda y filtros de formato y género.
-- Tabla de clasificación por Me gusta, reproducciones y plataforma: estado vacío hasta que haya estrenos y métricas reales; la API y el almacenamiento aún no están conectados.
+- Secciones de estrenos, recomendaciones editoriales y selección semanal, disponibles con contenido real; Top por formato cuando haya obras elegibles. Tendencias propias quedan pendientes del backend.
+- Tabla de clasificación general y por formato (cortos, películas, series y documentales), por Me gusta, reproducciones y plataforma: estado vacío hasta que haya estrenos y métricas reales; la API y el almacenamiento aún no están conectados.
 - Fichas de proyectos en desarrollo; no se simula la existencia de películas terminadas.
 - Espacio de borradores local para probar la experiencia del creador (sin registro, envío ni publicación real).
 - Dos proyectos piloto de Franco; imágenes ilustrativas, no fotogramas de las obras.
