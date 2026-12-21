@@ -7,6 +7,7 @@ type Production = {
   id: string; title: string; format: Format; genre: string; origin: string
   description: string; image: string; author: string; status: 'En desarrollo' | 'Publicado'
   youtubeId?: string
+  youtubeMetrics?: { likeCount?: string; viewCount?: string; updatedAt: string }
 }
 const img = (name: string) => import.meta.env.BASE_URL + 'images/' + name
 const productions: Production[] = [
@@ -27,6 +28,41 @@ function readDraft(): Draft {
     if (d && typeof d.title === 'string' && typeof d.idea === 'string' && formats.slice(1).includes(d.format) && genres.includes(d.genre)) return d
   } catch { /* local storage may be unavailable */ }
   return blank
+}
+const formatCount = (value?: string) =>
+  value !== undefined && /^\d+$/.test(value) ? new Intl.NumberFormat('es').format(BigInt(value)) : '—'
+function AudienceTable({ items }: { items: Production[] }) {
+  const rows = items.filter(p => p.status === 'Publicado' && p.youtubeId)
+  // Only original public counters; no composite score or invented values.
+  const likes = (p: Production) => {
+    const value = p.youtubeMetrics?.likeCount
+    return value !== undefined && /^\d+$/.test(value) ? BigInt(value) : null
+  }
+  rows.sort((a,b) => {
+    const x = likes(a), y = likes(b)
+    if (x === null && y !== null) return 1
+    if (x !== null && y === null) return -1
+    if (x !== null && y !== null && x !== y) return x > y ? -1 : 1
+    return a.title.localeCompare(b.title,'es')
+  })
+  return <section id="clasificacion" className="section audience" aria-labelledby="audience-title">
+    <div className="section-heading"><div><h2 id="audience-title">Las más queridas<span>.</span></h2></div><p>Ordenadas por Me gusta en YouTube.<br/>Solo producciones estrenadas.</p></div>
+    <div className="audience-scroll" tabIndex={0} role="region" aria-label="Tabla de producciones">
+      <table className="audience-table">
+        <caption className="sr-only">Producciones por Me gusta de YouTube</caption>
+        <thead><tr><th scope="col">Pos.</th><th scope="col">Producción</th><th scope="col">Formato / género</th><th scope="col" aria-sort="descending">Me gusta</th><th scope="col">Reproducciones</th><th scope="col">Plataforma</th></tr></thead>
+        <tbody>
+          {rows.map(p => <tr key={p.id}>
+            <td>{likes(p) === null ? '—' : rows.findIndex(q => likes(q) === likes(p)) + 1}</td>
+            <th scope="row"><a href={'https://www.youtube.com/watch?v='+encodeURIComponent(p.youtubeId!)} target="_blank" rel="noreferrer">{p.title} ↗</a><span>{p.author}</span></th>
+            <td>{p.format} · {p.genre}</td><td>{formatCount(p.youtubeMetrics?.likeCount)}</td><td>{formatCount(p.youtubeMetrics?.viewCount)}</td><td>YouTube{p.youtubeMetrics?.updatedAt && <span className="metric-date">Consulta: {p.youtubeMetrics.updatedAt}</span>}</td>
+          </tr>)}
+          {!rows.length && <tr><td className="audience-empty" colSpan={6}>Todavía no hay estrenos publicados. Las métricas aparecerán cuando esté disponible la integración con YouTube.</td></tr>}
+        </tbody>
+      </table>
+    </div>
+    <p className="small">Fuente prevista: YouTube. No se muestran comentarios ni votos negativos.</p>
+  </section>
 }
 function App() {
   const [format,setFormat] = useState<(typeof formats)[number]>('Todos')
@@ -51,7 +87,7 @@ function App() {
     <a className="skip" href="#main">Saltar al contenido</a>
     <header className="header"><div className="nav-inner">
       <a className="brand" href="#inicio" aria-label="Your Story, Mine, inicio">your story<span>,</span> mine<span>.</span></a>
-      <nav aria-label="Principal"><a href="#historias">Historias</a><a href="#comunidad">Comunidad</a></nav>
+      <nav aria-label="Principal"><a href="#historias">Historias</a><a href="#clasificacion">Clasificación</a><a href="#comunidad">Comunidad</a></nav>
       <a className="button outline nav-cta" href="#crear">Contá tu historia <span aria-hidden="true">↗</span></a>
     </div></header>
     <main id="main">
@@ -81,6 +117,7 @@ function App() {
           {!filtered.length && <div className="empty"><p>No hay historias con estos filtros todavía.</p><button className="text-link" onClick={()=>{setFormat('Todos');setGenre('Todos');setQuery('')}}>Ver todas las historias</button></div>}
         </div>
       </section>
+      <AudienceTable items={productions} />
       <section id="comunidad" className="community">
         <div className="section community-inner"><div><p className="kicker">Tu historia, la mía</p><h2>El cine empieza<br/>con <em>una historia.</em></h2><p>No hace falta tener un estudio de cine para imaginar una película. Queremos que cada persona pueda contar la suya y conservar la autoría de lo que crea.</p></div>
           <div className="steps"><div><h3>Imaginá.</h3><p>Una idea, un recuerdo o un universo que todavía no existe.</p></div><div><h3>Creá.</h3><p>Producción audiovisual con EGOPRODUCER.</p></div><div><h3>Compartí.</h3><p>Tu canal de YouTube, tu obra y tus ingresos. La comunidad descubre historias seleccionadas por el equipo.</p></div></div></div>
