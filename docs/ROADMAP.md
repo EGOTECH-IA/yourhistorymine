@@ -10,17 +10,17 @@
 - El catálogo es exclusivo para obras finalizadas mediante EGOPRODUCER con origen verificable, consentimiento por obra, colaboración de YouTube aceptada con [@yourstorymine_ok](https://www.youtube.com/@yourstorymine_ok) y aprobación del equipo de Your Story, Mine. La publicación independiente sigue disponible sin esos requisitos editoriales.
 - Your Story, Mine puede financiar campañas selectivas de Instagram dirigidas al enlace original del vídeo colaborativo. No descuenta publicidad de los ingresos del creador ni garantiza campañas, visualizaciones o ingresos. El beneficio propio es el crecimiento de comunidad y la demanda de producción de EGOPRODUCER.
 - «Open source de las historias» expresa acceso y participación creativa, no una licencia abierta obligatoria: cada autor conserva sus derechos y decide si concede una licencia específica adicional.
-- Arranque con Franco como único creador y curador. Obras piloto: *Dar, sin esperar* y *La relación más tóxica de mi vida*. No publicar los relatos privados ni revelar giros argumentales sin autorización.
+- Arranque con Franco como único creador, administrador editorial y único moderador del equipo de Your Story, Mine. Obras piloto: *Dar, sin esperar* y *La relación más tóxica de mi vida*. No publicar los relatos privados ni revelar giros argumentales sin autorización.
 
 ## 2. Roadmap por etapas y criterios de salida
 
 | Fase | Entregables | Criterio de salida |
 |---|---|---|
 | 0 — Base (v0.1) | Marca, inicio, catálogo móvil/escritorio, búsqueda, filtros, fichas, prototipo de borrador, documentación | Build reproducible; proyectos claramente en desarrollo; ningún vídeo falso |
-| 1 — Piloto personal | Crear y finalizar primera obra en EGOPRODUCER; portada, sinopsis, clasificación, idiomas; perfil de Franco; catálogo con enlace/embed real; desplegar dominio HTTPS | Una obra propia reproducible desde el canal autorizado, sin datos privados |
+| 1 — Piloto personal | Crear y finalizar primera obra en EGOPRODUCER; portada, sinopsis, clasificación, idiomas; perfil de Franco; catálogo con enlace/embed real; tabla por Me gusta y reproducciones reales; desplegar dominio HTTPS | Una obra propia reproducible desde el canal autorizado, sin datos privados |
 | 2 — Infraestructura | NestJS, Prisma, PostgreSQL, autenticación, permisos, perfiles de creador, panel privado y borradores persistentes; almacenamiento temporal privado; auditoría y backups | Pruebas de permisos, datos persistentes, restauración probada y entornos separados |
-| 3 — Producción conectada | Contrato de trabajos con EGOPRODUCER, render asíncrono, estados y coste estimado, entrega, reintentos; OAuth YouTube para el canal de Franco; carga y confirmación de estado, trazabilidad artefacto→videoId, elección independiente/colaborativa | Ciclo extremo a extremo con cuenta propia, autorización revocable, sin descargar/subir manualmente; origen EGOPRODUCER comprobable |
-| 4 — Curación y cumplimiento | Cola del equipo de Your Story, Mine, revisión asistida, derechos y consentimiento por obra, colaboración YouTube verificada, política editorial, campañas selectivas, denuncias, retirada y apelación; consulta jurídica ES/AR | Validación jurídica y pruebas de publicación condicionada; comprobar colaboración y enlace publicitario antes de abrir a terceros |
+| 3 — Producción conectada | Contrato de trabajos con EGOPRODUCER, render asíncrono, estados y coste estimado, entrega, reintentos; OAuth YouTube para el canal de Franco; carga y confirmación de estado, sincronización de contadores públicos YouTube Data API, trazabilidad artefacto→videoId, elección independiente/colaborativa | Ciclo extremo a extremo con cuenta propia, autorización revocable, sin descargar/subir manualmente; origen EGOPRODUCER comprobable |
+| 4 — Curación y cumplimiento | Cola del equipo de Your Story, Mine, revisión asistida, derechos y consentimiento por obra, colaboración YouTube verificada, política editorial, campañas selectivas, denuncias, retirada y apelación; consulta jurídica ES/AR y validación de políticas API para ranking entre titulares y datos históricos | Validación jurídica y pruebas de publicación condicionada; comprobar colaboración y enlace publicitario antes de abrir a terceros |
 | 5 — Beta cerrada | Creadores invitados, onboarding con educación de derechos, canal propio conectado, perfiles, catálogo por género/país/idioma/formato, métricas básicas, episodios y temporadas | Varios autores prueban ambas modalidades sin gestionar manualmente archivos ni enlaces; invitación de colaboración manual mientras no haya API documentada; retirada fiable |
 | 6 — Apertura gradual | Registro público si procede, TEAM ampliado, moderación escalable, descubrimiento y colecciones, accesibilidad, internacionalización y controles de abuso | Cumplimiento aplicable, capacidad operativa, seguridad y financiación verificados |
 
@@ -97,7 +97,14 @@ Fuentes oficiales para revalidar antes de producción:
 - Objetivo: acreditar que una obra creada con EGOPRODUCER puede llegar a otras plataformas y convertir los éxitos reales de la comunidad en evidencia del potencial de producción audiovisual de bajo coste. No inventar resultados ni afirmar costes sin base verificable.
 - Antes de la beta, revisar condiciones de retirada, aviso voluntario, consentimiento histórico y privacidad. No añadir cesiones de derechos de republicación para esta finalidad. Flujo, propuesta de términos y criterios de aceptación en [Modelo de participación, sección 6](MODELO-DE-PARTICIPACION.md#6-retirada-del-catálogo-y-trayectoria-de-las-obras).
 
-## 8. Indicadores y próximas decisiones
+## 8. Catálogo, clasificación y métricas
+
+- Cards y fichas de producciones con diseño cinematográfico, géneros, créditos y sinopsis; tráiler y reels opcionales cuando existan y el equipo decida incorporarlos.
+- Tabla de obras estrenadas ordenada por Me gusta de YouTube, sin dislikes, comentarios ni puntuación compuesta. Mostrar reproducciones y fuente/fecha de consulta; las compartidas requieren Analytics del titular, inicialmente privado. No habilitar clasificación comparativa entre canales de diferentes titulares hasta validar el uso con YouTube.
+- La ficha de trayectoria puede mostrar el destino externo confirmado. La conservación de contadores congelados y su uso en la tabla tras eliminar el vídeo es un objetivo condicionado a autorización y políticas YouTube; si no está permitido, mostrar métricas no disponibles y conservar solo la referencia histórica autorizada.
+- La integración real y el almacenamiento aún están pendientes. [Especificación técnica, reglas de visualización y criterios de aceptación](CATALOGO-Y-METRICAS.md).
+
+## 9. Indicadores y próximas decisiones
 
 Medir obras terminadas/publicadas, tasa de finalización, tiempo de revisión, rechazos/correcciones, disponibilidad de embeds, denuncias/resolución, coste efectivo de producción, inversión y clics salientes de campañas seleccionadas, conversiones a EGOPRODUCER, trayectorias externas verificadas cuando existan y satisfacción del creador. No manipular visualizaciones ni prometer monetización. Definir después del piloto planes EGOPRODUCER, tamaño y composición del TEAM, países habilitados, lenguas y licencias opcionales. Mantener el repositorio público libre de material autobiográfico privado, tokens, datos de personas y documentos confidenciales.
 
