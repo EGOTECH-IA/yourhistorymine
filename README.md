@@ -14,9 +14,11 @@ Un lugar para descubrir historias, cortometrajes, películas y series de creador
 
 Ver [modelo de participación y distribución](docs/MODELO-DE-PARTICIPACION.md).
 
-## Versión 0.1.0 — MVP editorial
+## Versión 0.1.1 — MVP editorial
 
-- Catálogo responsive, búsqueda y filtros de formato y género.
+- Catálogo responsive, búsqueda sin tildes, filtros de formato/género y orden editorial, por título o fecha.
+- Fichas individuales con enlace compartible `#obra/slug`, navegación atrás/adelante y datos de producción; enlaces hash compatibles con previews por subruta.
+- Lógica de catálogo separada de los componentes React, pruebas automatizadas de ranking, búsqueda, descubrimiento y enlaces.
 - Secciones de estrenos, recomendaciones editoriales y selección semanal, disponibles con contenido real; Top por formato cuando haya obras elegibles. Tendencias propias quedan pendientes del backend.
 - Tabla de clasificación general y por formato (cortos, películas, series y documentales), por Me gusta, reproducciones y plataforma: estado vacío hasta que haya estrenos y métricas reales; la API y el almacenamiento aún no están conectados.
 - Fichas de proyectos en desarrollo; no se simula la existencia de películas terminadas.
@@ -26,8 +28,11 @@ Ver [modelo de participación y distribución](docs/MODELO-DE-PARTICIPACION.md).
 
 ## Desarrollo
 
+Node.js 24 recomendado para ejecución de las pruebas TypeScript nativas.
+
 ```bash
 npm ci
+npm test
 npm run dev
 npm run build
 npm run preview

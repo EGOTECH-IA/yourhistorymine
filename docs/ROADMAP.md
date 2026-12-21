@@ -1,6 +1,6 @@
 # Your Story, Mine — Roadmap de producto
 
-**Estado:** v0.1.0, piloto editorial. Modelo de participación actualizado el 21/12/2026; ver [especificación de publicación, colaboración y promoción](MODELO-DE-PARTICIPACION.md). Este documento recoge el modelo acordado y el trabajo pendiente; no acredita cumplimiento jurídico ni aprobación de terceros.
+**Estado:** v0.1.1, piloto editorial. Modelo de participación actualizado el 21/12/2026; ver [especificación de publicación, colaboración y promoción](MODELO-DE-PARTICIPACION.md). Este documento recoge el modelo acordado y el trabajo pendiente; no acredita cumplimiento jurídico ni aprobación de terceros.
 
 ## 1. Propósito y modelo
 
@@ -16,7 +16,7 @@
 
 | Fase | Entregables | Criterio de salida |
 |---|---|---|
-| 0 — Base (v0.1) | Marca, inicio, catálogo móvil/escritorio, búsqueda, filtros, fichas, prototipo de borrador, documentación | Build reproducible; proyectos claramente en desarrollo; ningún vídeo falso |
+| 0 — Base (v0.1) | Marca, inicio, catálogo móvil/escritorio, búsqueda, filtros, fichas individuales con URL compartible, prototipo de borrador, documentación y pruebas unitarias | Build reproducible; proyectos claramente en desarrollo; ningún vídeo falso |
 | 1 — Piloto personal | Crear y finalizar primera obra en EGOPRODUCER; portada, sinopsis, clasificación, idiomas; perfil de Franco; catálogo con enlace/embed real; tabla por Me gusta y reproducciones reales; desplegar dominio HTTPS | Una obra propia reproducible desde el canal autorizado, sin datos privados |
 | 2 — Infraestructura | NestJS, Prisma, PostgreSQL, autenticación, permisos, perfiles de creador, panel privado y borradores persistentes; almacenamiento temporal privado; auditoría y backups | Pruebas de permisos, datos persistentes, restauración probada y entornos separados |
 | 3 — Producción conectada | Contrato de trabajos con EGOPRODUCER, render asíncrono, estados y coste estimado, entrega, reintentos; OAuth YouTube para el canal de Franco; carga y confirmación de estado, sincronización de contadores públicos YouTube Data API, trazabilidad artefacto→videoId, elección independiente/colaborativa | Ciclo extremo a extremo con cuenta propia, autorización revocable, sin descargar/subir manualmente; origen EGOPRODUCER comprobable |
