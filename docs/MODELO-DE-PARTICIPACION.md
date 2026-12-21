@@ -102,7 +102,7 @@ Texto de producto (no cláusula jurídica definitiva):
 
 ### Métricas tras retiradas
 
-El destino externo verificado puede aparecer en la sección futura. El objetivo es preservar la última cifra de likes/reproducciones y la fecha de corte únicamente si las políticas de YouTube autorizan conservar y publicar esos datos tras retirada/eliminación. Si no se permite, retirar las cifras y no asignar posición histórica artificial. Las compartidas de Analytics son privadas por defecto. Ver [Catálogo y métricas](CATALOGO-Y-METRICAS.md).
+El destino externo verificado puede aparecer en la sección futura. El objetivo es preservar la última cifra de likes/reproducciones y la fecha de corte únicamente si las políticas de YouTube autorizan conservar y publicar esos datos tras retirada/eliminación. Si no se permite, retirar las cifras y no asignar posición histórica artificial. No se incorporarán compartidas ni Analytics; únicamente Me gusta y reproducciones sincronizados en PostgreSQL. Ver [Catálogo y métricas](CATALOGO-Y-METRICAS.md).
 
 ## 7. Fuentes y pendientes
 
