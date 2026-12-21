@@ -100,7 +100,7 @@ Fuentes oficiales para revalidar antes de producción:
 ## 8. Catálogo, clasificación y métricas
 
 - Cards y fichas de producciones con diseño cinematográfico, géneros, créditos y sinopsis; tráiler y reels opcionales cuando existan y el equipo decida incorporarlos.
-- Tabla de obras estrenadas ordenada por Me gusta de YouTube, sin dislikes, comentarios ni puntuación compuesta. Mostrar reproducciones y fuente/fecha de consulta; las compartidas requieren Analytics del titular, inicialmente privado. No habilitar clasificación comparativa entre canales de diferentes titulares hasta validar el uso con YouTube.
+- Tabla de obras estrenadas ordenada por Me gusta de YouTube, sin dislikes, comentarios ni puntuación compuesta. Mostrar solo Me gusta y reproducciones con fuente/fecha de consulta, mediante un registro vigente por vídeo en PostgreSQL actualizado por el backend. No integrar compartidas ni Analytics. No habilitar clasificación comparativa entre canales de diferentes titulares hasta validar el uso con YouTube.
 - La ficha de trayectoria puede mostrar el destino externo confirmado. La conservación de contadores congelados y su uso en la tabla tras eliminar el vídeo es un objetivo condicionado a autorización y políticas YouTube; si no está permitido, mostrar métricas no disponibles y conservar solo la referencia histórica autorizada.
 - La integración real y el almacenamiento aún están pendientes. [Especificación técnica, reglas de visualización y criterios de aceptación](CATALOGO-Y-METRICAS.md).
 
