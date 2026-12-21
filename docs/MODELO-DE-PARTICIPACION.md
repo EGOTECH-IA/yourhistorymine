@@ -100,6 +100,10 @@ Texto de producto (no cláusula jurídica definitiva):
 - Retirar es idempotente y no requiere aprobación del equipo. El servidor aplica la exclusión incluso si fallan tareas de notificación o publicidad; reintentar pausa de campañas y escalar fallos al equipo. No reactivar automáticamente por una comprobación posterior.
 - Pruebas: retirada sin motivo; retirada por distribución sin enlace aún; revocación de referencia histórica; desaparición del vídeo con motivo desconocido; embargo bloquea publicación; URL no verificada bloquea ficha; campaña pausada; sección inexistente hasta el primer caso autorizado, verificado y aprobado; restauración con revisión de requisitos.
 
+### Métricas tras retiradas
+
+El destino externo verificado puede aparecer en la sección futura. El objetivo es preservar la última cifra de likes/reproducciones y la fecha de corte únicamente si las políticas de YouTube autorizan conservar y publicar esos datos tras retirada/eliminación. Si no se permite, retirar las cifras y no asignar posición histórica artificial. Las compartidas de Analytics son privadas por defecto. Ver [Catálogo y métricas](CATALOGO-Y-METRICAS.md).
+
 ## 7. Fuentes y pendientes
 
 - [YouTube: gestionar colaboraciones, atribución y monetización](https://support.google.com/youtube/answer/16554898)
