@@ -17,6 +17,7 @@ Ver [modelo de participación y distribución](docs/MODELO-DE-PARTICIPACION.md).
 ## Versión 0.1.0 — MVP editorial
 
 - Catálogo responsive, búsqueda y filtros de formato y género.
+- Tabla de clasificación por Me gusta, reproducciones y plataforma: estado vacío hasta que haya estrenos y métricas reales; la API y el almacenamiento aún no están conectados.
 - Fichas de proyectos en desarrollo; no se simula la existencia de películas terminadas.
 - Espacio de borradores local para probar la experiencia del creador (sin registro, envío ni publicación real).
 - Dos proyectos piloto de Franco; imágenes ilustrativas, no fotogramas de las obras.
@@ -37,6 +38,7 @@ El build genera `dist/` para servir estáticos con Nginx (fallback SPA a `index.
 
 - [Roadmap de producto, arquitectura, operación y lanzamiento](docs/ROADMAP.md)
 - [Modelo de participación, colaboración y promoción](docs/MODELO-DE-PARTICIPACION.md)
+- [Catálogo, clasificación y métricas de audiencia](docs/CATALOGO-Y-METRICAS.md)
 - [Créditos y licencias de recursos visuales](docs/ASSETS.md)
 
 Marca: **Your Story, Mine** · dominio objetivo: `yourstorymine.com` · repositorio: `yourhistorymine` · canal YouTube: `@yourstorymine_ok`.
