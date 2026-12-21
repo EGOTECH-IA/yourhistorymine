@@ -9,6 +9,7 @@ Un lugar para descubrir historias, cortometrajes, películas y series de creador
 - Publicación independiente: el autor publica en su canal sin entrar en el catálogo.
 - Publicación colaborativa: el autor publica en su canal y acepta colaborar con [@yourstorymine_ok](https://www.youtube.com/@yourstorymine_ok). Solo entran en el catálogo trabajos de EGOPRODUCER con origen verificable, consentimiento por obra, colaboración confirmada y aprobación del equipo de Your Story, Mine.
 - Your Story, Mine puede financiar campañas selectivas en Instagram con enlace directo al vídeo original. No cobra comisión sobre ingresos del autor ni descuenta gastos publicitarios de ellos. YouTube determina elegibilidad, visualizaciones e ingresos; ninguna campaña o ganancia está garantizada.
+- El autor puede retirar su obra libremente. Si llega a otra plataforma, podrá informar su destino para una futura sección de trayectorias verificadas y autorizadas, que solo se activará al existir un caso real. No se resubirán películas retiradas.
 - Ambas opciones tendrán igual visibilidad; el creador elige libremente, sin preselección. La colaboración y las integraciones reales están pendientes.
 
 Ver [modelo de participación y distribución](docs/MODELO-DE-PARTICIPACION.md).
