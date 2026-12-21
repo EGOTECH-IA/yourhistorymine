@@ -62,7 +62,45 @@ Propuesta de implementación (pendiente; no simular funcionalidad):
 - Ante cambios de canal, vídeo, render o permisos, revalidar. Implementar seguridad de OAuth, idempotencia de carga y eventos, auditoría de decisiones y autorización basada en roles. Mantener separada la decisión editorial de la publicación en el canal propio.
 - Pruebas: publicación independiente nunca aparece en catálogo; origen no verificable bloqueado; colaboración pendiente/rechazada bloqueada; aprobación pendiente/rechazada bloqueada; consentimiento revocado oculta y detiene campañas; vídeo privado o eliminado oculta; campaña no altera monetización o titularidad; no hay duplicados ni invitaciones sin autorización.
 
-## 6. Fuentes y pendientes
+## 6. Retirada del catálogo y trayectoria de las obras
+
+**Decisión de producto:** no retener las películas ni negociar permanencia exclusiva para evitar que el autor alcance otras plataformas. El éxito de una obra producida con una solución de bajo coste de EGOTECH/EGOPRODUCER es una demostración de sus posibilidades, no una oportunidad para apropiarse de la explotación. Si el vídeo deja de estar disponible, no se resube al canal de Your Story, Mine ni se conserva una copia para sustituirlo.
+
+### Retirada voluntaria (panel privado del creador)
+
+- Cada ficha colaborativa dispone de «Retirar del catálogo». El autor confirma que se ocultará de Your Story, Mine; esta acción no borra el vídeo de YouTube ni afecta su titularidad o sus ingresos.
+- Presentar un motivo opcional, con opciones: «Disponible o próxima a estrenarse en otra plataforma», «Acuerdo de distribución/exclusividad», «Decisión personal», «Problema de derechos/privacidad», «Cambio de versión o canal», «Otro» y «Prefiero no indicarlo». No hacer depender la retirada de completar una explicación, negociar o aportar un contrato. No imponer penalidades ni obstaculizar una retirada urgente.
+- Si indica otra plataforma/distribución, ofrecer (de forma opcional) nombre de plataforma, URL oficial de la obra, fecha de estreno o embargo conocido y autorización separada para que el equipo pueda publicar una referencia factual de su trayectoria. Se puede aportar al momento de retirar o después. No solicitar contratos confidenciales, cifras de venta ni datos sensibles.
+- Al confirmar, ocultar inmediatamente la ficha reproducible, excluirla de recomendaciones y detener/pausar campañas bajo nuestro control; notificar al equipo y al creador. La colaboración de YouTube puede retirarse en Studio; no tomar control del canal del autor. No modificar su privacidad ni borrar/subir vídeos sin una autorización separada.
+- Si una verificación del vídeo descubre que fue borrado, privatizado, bloqueado o que perdió la colaboración, suspender automáticamente la ficha y las campañas aplicables, y enviar una notificación al autor con opción para indicar el motivo y, cuando corresponda, informar su nueva distribución. Esta señal técnica **no demuestra** que la película se vendió ni que llegó a otra plataforma. Si no responde, mantenerla fuera del catálogo sin atribuir motivo desconocido.
+- Si solicita restauración o cambiar el vídeo, volver a verificar origen, vínculo, colaboración, disponibilidad, consentimiento y aprobación editorial antes de republicar.
+
+### Futuro espacio editorial: «Historias que llegaron más lejos»
+
+**No construir/publicar esta sección vacía ni anunciar casos hipotéticos.** Activarla únicamente cuando exista al menos una obra real producida en EGOPRODUCER cuya distribución externa se pueda verificar, el creador haya autorizado la referencia y el equipo la haya aprobado. El nombre es provisional.
+
+- Mostrar una ficha histórica separada del catálogo reproducible: título, autor (nombre público autorizado), origen verificable EGOPRODUCER, plataforma de destino, disponibilidad verificable y enlace oficial directo (p. ej. «Encontrala en Netflix» si efectivamente está disponible allí). Si solo se conoce un acuerdo o un futuro estreno, no afirmar disponibilidad; respetar embargos y confidencialidad, y esperar al anuncio público autorizado.
+- Verificar manualmente el título, identidad de la obra, ámbito territorial/fecha cuando aplique, plataforma y enlace oficial; no presentar una negociación como venta ni una aparición de otra obra con el mismo título como confirmación. Registrar fuente, fecha de comprobación y decisión del equipo. Revisar periódicamente disponibilidad y corregir u ocultar información desactualizada.
+- Por defecto solo texto y enlace oficial, sin reproductor de la película, tráiler, cartel, logo de plataforma ni materiales de terceros no autorizados. No dar a entender patrocinio, asociación con la plataforma o que EGOTECH es dueño de la obra. No enlazar a copias no autorizadas ni eludir restricciones de acceso.
+- Si el autor retira la autorización de la referencia histórica, ocultarla; minimizar datos y aplicar retención proporcional de la auditoría. El espacio de trayectorias no reintroduce la obra en el catálogo ni reactiva campañas.
+- Objetivo: acreditar resultados verificables de producción de bajo coste y atraer nuevos creadores por sus logros. No inventar costes, ventas, premios o acuerdos; no prometer que otras obras alcanzarán el mismo resultado.
+
+### Términos: propuesta para revisión previa al lanzamiento
+
+Texto de producto (no cláusula jurídica definitiva):
+
+«Podés retirar tu obra de Your Story, Mine sin perder el control de tu canal ni de tus derechos. Si la obra pasa a otra plataforma o cambia su disponibilidad, te pedimos que nos avises cuando sea posible para actualizar el catálogo y detener su promoción. Informar el motivo es opcional; no necesitás esperar una respuesta para retirar la obra. Si deseás que reconozcamos su trayectoria, podés autorizarnos por separado a publicar una referencia factual, con enlaces oficiales, una vez que su disponibilidad haya sido verificada y sea pública. Respetaremos embargos, derechos y solicitudes de retirada».
+
+- Versionar y registrar condiciones de participación y autorización específica de referencia histórica. No equiparar silencio del usuario con consentimiento; no publicar detalles de acuerdos no divulgados. No introducir licencia de republicación, exclusividad ni permanencia obligatoria para esta finalidad.
+- Validar el texto definitivo, tratamiento de datos, exhibición de referencias y demás obligaciones aplicables en España/Argentina antes de incorporar terceros; no asumir que por enlazar desaparece la validación jurídica pendiente.
+
+### Implementación y criterios de aceptación (pendiente)
+
+- Ampliar `CatalogSubmission` con `withdrawnAt`, motivo opcional separado de la causa técnica de indisponibilidad, registro de actor y referencia de notificación. `ExternalDistributionReport`: obra, plataforma, URL, fecha/embargo opcional, estado PENDING / VERIFIED / REJECTED / WITHDRAWN, fuente y revisión del equipo. `MilestoneConsent`: autorización separada, alcance, versión, fecha y revocación. No conservar contratos ni pruebas confidenciales si no son necesarios.
+- Retirar es idempotente y no requiere aprobación del equipo. El servidor aplica la exclusión incluso si fallan tareas de notificación o publicidad; reintentar pausa de campañas y escalar fallos al equipo. No reactivar automáticamente por una comprobación posterior.
+- Pruebas: retirada sin motivo; retirada por distribución sin enlace aún; revocación de referencia histórica; desaparición del vídeo con motivo desconocido; embargo bloquea publicación; URL no verificada bloquea ficha; campaña pausada; sección inexistente hasta el primer caso autorizado, verificado y aprobado; restauración con revisión de requisitos.
+
+## 7. Fuentes y pendientes
 
 - [YouTube: gestionar colaboraciones, atribución y monetización](https://support.google.com/youtube/answer/16554898)
 - [YouTube: tipos de fuentes de tráfico](https://support.google.com/youtube/answer/9314355)
