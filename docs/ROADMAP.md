@@ -89,9 +89,17 @@ Fuentes oficiales para revalidar antes de producción:
 - [YouTube API: políticas del desarrollador](https://developers.google.com/youtube/terms/developer-policies)
 - [YouTube API: funcionalidad mínima](https://developers.google.com/youtube/terms/required-minimum-functionality)
 
-## 7. Indicadores y próximas decisiones
+## 7. Retirada y trayectoria externa (activación por caso real)
 
-Medir obras terminadas/publicadas, tasa de finalización, tiempo de revisión, rechazos/correcciones, disponibilidad de embeds, denuncias/resolución, coste efectivo de producción, inversión y clics salientes de campañas seleccionadas, conversiones a EGOPRODUCER y satisfacción del creador. No manipular visualizaciones ni prometer monetización. Definir después del piloto planes EGOPRODUCER, tamaño y composición del TEAM, países habilitados, lenguas y licencias opcionales. Mantener el repositorio público libre de material autobiográfico privado, tokens, datos de personas y documentos confidenciales.
+- Fase 4: incluir en el panel privado la retirada inmediata y voluntaria del catálogo, sin borrar el vídeo del autor, con motivos opcionales y notificación al equipo. La detección automática de indisponibilidad suspende publicaciones y campañas; no deducir una venta a otra plataforma sin evidencia.
+- Si el autor informa una distribución externa, solicitar únicamente plataforma, enlace oficial y, cuando sea relevante, fecha/embargo, más autorización separada para una referencia histórica. El equipo verifica antes de publicar; no bloquear la retirada si no se aportan datos.
+- Sección futura «Historias que llegaron más lejos»: **no construir ni mostrar hasta disponer del primer caso real autorizado, verificado y aprobado**. Ficha textual y enlace oficial, sin alojar ni resubir películas, sin imágenes no autorizadas ni insinuar relación comercial con la plataforma. El creador conserva libertad de distribución.
+- Objetivo: acreditar que una obra creada con EGOPRODUCER puede llegar a otras plataformas y convertir los éxitos reales de la comunidad en evidencia del potencial de producción audiovisual de bajo coste. No inventar resultados ni afirmar costes sin base verificable.
+- Antes de la beta, revisar condiciones de retirada, aviso voluntario, consentimiento histórico y privacidad. No añadir cesiones de derechos de republicación para esta finalidad. Flujo, propuesta de términos y criterios de aceptación en [Modelo de participación, sección 6](MODELO-DE-PARTICIPACION.md#6-retirada-del-catálogo-y-trayectoria-de-las-obras).
+
+## 8. Indicadores y próximas decisiones
+
+Medir obras terminadas/publicadas, tasa de finalización, tiempo de revisión, rechazos/correcciones, disponibilidad de embeds, denuncias/resolución, coste efectivo de producción, inversión y clics salientes de campañas seleccionadas, conversiones a EGOPRODUCER, trayectorias externas verificadas cuando existan y satisfacción del creador. No manipular visualizaciones ni prometer monetización. Definir después del piloto planes EGOPRODUCER, tamaño y composición del TEAM, países habilitados, lenguas y licencias opcionales. Mantener el repositorio público libre de material autobiográfico privado, tokens, datos de personas y documentos confidenciales.
 
 
 Especificación funcional y criterios de aceptación: [Modelo de participación y distribución](MODELO-DE-PARTICIPACION.md).
