@@ -71,3 +71,8 @@ La fecha de última consulta válida en YouTube y la ficha editorial histórica 
 - [YouTube: políticas adicionales de datos históricos y métricas derivadas (requieren aceptación específica)](https://developers.google.com/youtube/terms/derived-metrics-policy)
 
 La documentación no constituye aprobación por parte de YouTube. Los límites de retención y publicación deben revalidarse antes de activar la integración.
+## Catálogo editorial escrito — ampliación 25/12/2026
+
+La lectura replica la experiencia de descubrimiento del catálogo audiovisual, reutilizando componentes, filtros y reglas editoriales: sección de historias escritas y ebooks, novedades, selección semanal, recomendaciones, tendencias cuando haya datos suficientes, tablas generales y por formato/género, fichas de autor y obra, Me gusta y acción de compartir mediante enlace público. Solo obras publicadas y aprobadas; borradores y descargas privadas excluidos.
+
+Las métricas escritas son propias de YourHistoryMine, independientes de YouTube. Propuesta: un Me gusta por cuenta y obra, reversible, recuento en servidor y controles contra manipulación; tablas por Me gusta, sin mezclar cifras audiovisuales y escritas. Compartir es una acción explícita; no confundir clics de compartir con publicaciones externas confirmadas. La restricción anterior sobre métricas de compartidas de YouTube sigue vigente. Medición de compartidas propias, lecturas y tendencias pendiente de definir con privacidad y criterios verificables. Reutilizar infraestructura y moderación, sin duplicar catálogo ni inventar actividad. Implementación pendiente.
