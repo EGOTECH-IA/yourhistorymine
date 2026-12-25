@@ -128,3 +128,7 @@ Decisión del fundador: YourHistoryMine también ofrece creación de reels para 
 - Criterios de aceptación: descarga sin cuenta YouTube; ausencia de ficha pública, colaboración o campaña; aislamiento entre usuarios; medición del consumo; no publicación implícita.
 
 Planificación exclusivamente. No activa funciones, despliegues ni cambios en el piloto en curso.
+
+## Creación escrita
+
+La modalidad escrita es independiente de YouTube y del flujo audiovisual. Aplicar las reglas de autoría, privacidad, descarga privada, publicación voluntaria y revisión editorial definidas en [Roadmap](ROADMAP.md#creación-escrita-y-libros-digitales--decisión-de-producto-25122026). Implementación pendiente.

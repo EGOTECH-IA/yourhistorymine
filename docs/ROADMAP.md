@@ -112,3 +112,14 @@ Medir obras terminadas/publicadas, tasa de finalización, tiempo de revisión, r
 
 
 Especificación funcional y criterios de aceptación: [Modelo de participación y distribución](MODELO-DE-PARTICIPACION.md).
+
+## Creación escrita y libros digitales — decisión de producto (25/12/2026)
+
+YourHistoryMine ofrece la escritura como modalidad independiente y de igual importancia que la producción audiovisual. No exigir convertir una historia en vídeo ni conectar YouTube para escribir o leer libros.
+
+- Espacio privado de creación: historias, capítulos y libros digitales, con borradores editables y asistencia IA opcional. El autor conserva el control de su texto.
+- Descarga privada del libro; PDF y EPUB son formatos propuestos pendientes de validar. No publicar automáticamente.
+- Publicación voluntaria en una sección editorial de lectura, con revisión humana previa, derechos, consentimiento, retirada y denuncias. Identidad del autor verificada privadamente antes de publicar; seudónimo público permitido. No exponer documentos de identidad.
+- Separar catálogo escrito de métricas audiovisuales de YouTube; no inventar rankings ni imponer colaboración audiovisual a libros.
+- Reutilizar identidad, proyectos, permisos, almacenamiento R2, medición de consumo y moderación existentes. No duplicar infraestructura. Definir editor, exportación, accesibilidad, costes, privacidad y términos antes de implementación.
+- Pendiente de desarrollo: el formulario actual de borrador audiovisual no constituye un editor de libros. No activar publicación ni modificar el piloto operativo por esta decisión.
