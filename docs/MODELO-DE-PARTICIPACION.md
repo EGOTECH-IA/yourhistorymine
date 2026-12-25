@@ -116,3 +116,15 @@ El destino externo verificado puede aparecer en la sección futura. El objetivo 
 La colaboración no equivale a una segunda subida. YouTube anunció que, desde enero de 2027, las colaboraciones se mostrarán por defecto también en las pestañas de contenidos de los canales colaboradores; comprobar despliegue y ajustes en el piloto. La sección de colaboraciones de inicio del canal se puede configurar. La API pública consultada no documenta la invitación de colaboradores: no prometer automatización total de esa parte.
 
 Validación jurídica España/Argentina antes de incorporar terceros: explicar la selección editorial, exclusividad de origen EGOPRODUCER para el catálogo, colaboración voluntariamente elegida, financiación publicitaria y consentimiento de uso promocional. Revisar licencias, privacidad, derechos de terceros, publicidad, protección de menores y clasificación audiovisual. Las reglas anteriores son diseño de producto, no certificación jurídica ni términos definitivos.
+
+## 8. Creación privada de reels y descarga (25/12/2026)
+
+Decisión del fundador: YourHistoryMine también ofrece creación de reels para uso personal e independiente. EGOTECH mantiene su oferta de reels comerciales. Reutilizar el motor de producción EGOPRODUCER, sin duplicar infraestructura, consumo ni almacenamiento.
+
+- Permitir crear y descargar el resultado de forma privada, sin conectar YouTube, publicar, solicitar colaboración ni enviar al catálogo. Esta modalidad amplía el flujo de elección anterior: descargar es suficiente y no obliga a elegir publicación.
+- Los reels de esta modalidad no se publican en el sitio ni aparecen en rankings, recomendaciones o campañas. La publicación editorial de obras elegibles conserva su flujo independiente y aprobación expresa.
+- El usuario decide dónde utiliza o publica el archivo descargado y responde por sus usos y derechos de terceros conforme a las condiciones aplicables. No interpretar esto como exención absoluta de responsabilidad de EGOTECH/YourHistoryMine: mantener controles de generación, privacidad, derechos y obligaciones legales propias; revisión jurídica pendiente.
+- Acceso privado autorizado, almacenamiento R2 y consumo por proyecto según IDEALES; descarga sin exposición pública del objeto. Precios, retención y condiciones definitivas pendientes.
+- Criterios de aceptación: descarga sin cuenta YouTube; ausencia de ficha pública, colaboración o campaña; aislamiento entre usuarios; medición del consumo; no publicación implícita.
+
+Planificación exclusivamente. No activa funciones, despliegues ni cambios en el piloto en curso.
