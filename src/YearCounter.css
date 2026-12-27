@@ -1,0 +1,7 @@
+.year-counter{box-sizing:border-box;width:min(100%, 220px);margin:0 auto;padding:10px 14px;border:1px solid var(--border);border-radius:4px;color:var(--cream);background:#161916;font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums;min-width:0}
+.year-counter__row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.year-counter__year{letter-spacing:.14em;color:var(--accent)}
+.year-counter strong{font-size:22px;font-weight:600;letter-spacing:-.03em}
+.year-counter__total{color:var(--muted)}
+.year-counter__track{height:3px;margin-top:8px;background:#ffffff20;border-radius:4px;overflow:hidden}
+.year-counter__track span{display:block;height:100%;background:var(--accent)}
