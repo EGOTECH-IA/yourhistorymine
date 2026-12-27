@@ -1,3 +1,4 @@
+import { YearCounter } from './YearCounter'
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { discoveryShelves, filterCatalog, formatCount, formatLabel, formats, genres, published, ranking, storyHref, storyIdFromHash, videoUrl } from './catalog'
@@ -25,7 +26,7 @@ function Header() {
   </div></header>
 }
 function Footer() {
-  return <footer><div className="footer-inner"><div><a className="brand" href="#inicio">your story<span>,</span> mine<span>.</span></a><p>Tu historia, la mía.</p></div><div>Producción audiovisual con EGOPRODUCER.<br/><a href="https://egotech.es" target="_blank" rel="noreferrer">Un proyecto de EGOTECH ↗</a></div><a href="https://www.youtube.com/@yourstorymine_ok" target="_blank" rel="noreferrer">Nuestro canal de YouTube ↗</a></div></footer>
+  return <footer><div className="footer-inner"><div><a className="brand" href="#inicio">your story<span>,</span> mine<span>.</span></a><p>Tu historia, la mía.</p></div><div>Producción audiovisual con EGOPRODUCER.<br/><a href="https://egotech.es" target="_blank" rel="noreferrer">Un proyecto de EGOTECH ↗</a></div><a href="https://www.youtube.com/@yourstorymine_ok" target="_blank" rel="noreferrer">Nuestro canal de YouTube ↗</a><YearCounter/></div></footer>
 }
 function ProductionCard({production:p}:{production:Production}) {
   return <a className="card" href={storyHref(p.id)}><div className="card-img"><img src={p.image} alt="" loading="lazy"/><span className="tag">{p.status}</span><span className="arrow" aria-hidden="true">↗</span></div><div className="card-info"><p>{p.format} · {p.genre}</p><h3>{p.title}</h3><span>{p.author}</span><p className="card-description">{p.description}</p></div></a>
