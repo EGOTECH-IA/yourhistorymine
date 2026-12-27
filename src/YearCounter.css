@@ -1,7 +1,9 @@
-.year-counter{box-sizing:border-box;width:min(100%, 220px);margin:0 auto;padding:10px 14px;border:1px solid var(--border);border-radius:4px;color:var(--cream);background:#161916;font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums;min-width:0}
+.year-counter{box-sizing:border-box;width:min(calc(100vw - 40px), 168px);margin:0;position:fixed;top:20px;right:20px;z-index:90;pointer-events:none;padding:10px 14px;border:1px solid #4b4b4b;border-radius:4px;color:#ffffff;background:#171717;font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums;min-width:0}
 .year-counter__row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.year-counter__year{letter-spacing:.14em;color:var(--accent)}
+.year-counter__year{letter-spacing:.14em;color:#e7bd83}
 .year-counter strong{font-size:22px;font-weight:600;letter-spacing:-.03em}
-.year-counter__total{color:var(--muted)}
+.year-counter__total{color:#e5e5e5}
 .year-counter__track{height:3px;margin-top:8px;background:#ffffff20;border-radius:4px;overflow:hidden}
-.year-counter__track span{display:block;height:100%;background:var(--accent)}
+.year-counter__track span{display:block;height:100%;background:#e7bd83}
+
+@media (max-width:600px){.year-counter{top:12px;right:12px;width:min(calc(100vw - 24px),145px);padding:9px 12px}}
