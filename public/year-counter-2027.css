@@ -1,0 +1,8 @@
+#ego-year-counter{box-sizing:border-box;position:fixed;top:20px;right:20px;z-index:9999;width:168px;max-width:calc(100vw - 40px);padding:12px 15px;border:1px solid #4b4b4b;border-radius:10px;background:#171717;color:#fff;font:12px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:left;pointer-events:none}
+#ego-year-counter[hidden]{display:none!important}
+#ego-year-counter .year{color:#e7bd83;font-size:10px;letter-spacing:3px}
+#ego-year-counter strong{color:#fff;font-size:26px;font-weight:600}
+#ego-year-counter small{color:#e5e7eb;font-size:11px}
+#ego-year-counter .track{height:3px;margin-top:8px;background:#4b4b4b;border-radius:4px;overflow:hidden}
+#ego-year-counter .fill{height:100%;background:#e7bd83}
+@media(max-width:600px){#ego-year-counter{top:12px;right:12px;width:145px;padding:9px 12px}#ego-year-counter strong{font-size:22px}}
